@@ -1,0 +1,10 @@
+Orion Gateway / Operations manual
+Clients authenticate with a short-lived access token. Tokens expire after 15 minutes.
+Each tenant may send 120 requests per minute. The gateway returns HTTP 429 above this limit.
+Orion Gateway / Recovery
+After HTTP 429, wait for the Retry-After interval before retrying.
+Retry a failed read at most three times. Use exponential backoff with jitter.
+Do not retry a payment without an idempotency key. The gateway retains keys for 24 hours.
+Orion Gateway / Monitoring
+Alert the on-call engineer when the five-minute error rate exceeds 2%.
+Logs retain request IDs for 14 days. Never log access tokens.
